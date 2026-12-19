@@ -2,11 +2,15 @@ package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
 // import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.exceptions.BestResultNotFound;
 import org.skypro.skyshop.marketing.Article;
 import org.skypro.skyshop.marketing.SearchEngine;
+import org.skypro.skyshop.marketing.Searchable;
+import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.exceptions.BestResultNotFound;
 
 public class App {
     public static void main(String[] args) {
@@ -14,10 +18,10 @@ public class App {
         ProductBasket basket1 = new ProductBasket();
 
         SimpleProduct prod1 = new SimpleProduct("Ручка синяя Erich Krause", 29);
-        DiscountedProduct prod2 = new DiscountedProduct ("Ручка синяя Attache", 100, (byte)10);
+        DiscountedProduct prod2 = new DiscountedProduct("Ручка синяя Attache", 100, (byte) 10);
         FixPriceProduct prod3 = new FixPriceProduct("Карандаш Koh-i-Noor (HB)"); // , 22
         SimpleProduct prod4 = new SimpleProduct("Ластик Koh-i-Noor", 15);
-        DiscountedProduct prod5 = new DiscountedProduct("Линейка 15 см Attache", 100, (byte)30);
+        DiscountedProduct prod5 = new DiscountedProduct("Линейка 15 см Attache", 100, (byte) 30);
         SimpleProduct prod6 = new SimpleProduct("Тетрадь 12 листов в клетку", 11);
 
         // Добавление продукта в корзину
@@ -103,7 +107,95 @@ public class App {
         System.out.println("\n Результат поиска:");
         searchEngine.search("Koh-i-Noor");
 
+        //------- Исключения в Java -----
+        System.out.println("\n*** Исключения в Java ***");
+        System.out.println("\n* Демонстрация проверки *");
+        try {
+            SimpleProduct prod7 = new SimpleProduct(null, 29);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            SimpleProduct prod8 = new SimpleProduct("", 29);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
 
 
+        try {
+            SimpleProduct prod9 = new SimpleProduct("     ", 29);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            SimpleProduct prod10 = new SimpleProduct("Ручка синяя Erich Krause", -10);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        try {
+            DiscountedProduct prod11 = new DiscountedProduct(null, 100, (byte) 10);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        try {
+            DiscountedProduct prod12 = new DiscountedProduct("Ручка синяя Attache", -100, (byte) 10);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        try {
+            DiscountedProduct prod13 = new DiscountedProduct("Ручка черная Attache", 100, (byte) -10);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        try {
+            DiscountedProduct prod14 = new DiscountedProduct("Ручка красная Attache", 100, (byte) 101);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\n* Демонстрация нового метода поиска *");
+
+
+        SimpleProduct prod15 = new SimpleProduct("good food is good, and a good mood is a good thing", 10);
+        SimpleProduct prod16 = new SimpleProduct("good food is good", 20);
+        SimpleProduct prod17 = new SimpleProduct("food", 30);
+
+        Article article5 = new Article("Синяя ручка Erich Krause — пишите с удовольствием!", "У ручки синяя ручка, а запасная ручка лежит в пенале. Удобный выбор всего за 29 рублей.");
+        Article article6 = new Article("ручка", "У ручки синяя ручка, а запасная ручка лежит в пенале. Удобный выбор всего за 29 рублей.");
+
+        SearchEngine searchEngine2 = new SearchEngine(5);
+        searchEngine2.add(prod15);
+        searchEngine2.add(prod16);
+        searchEngine2.add(prod17);
+        searchEngine2.add(article5);
+        searchEngine2.add(article6);
+
+
+        Searchable result;
+
+        try {
+            result=searchEngine2.findBestResult("good");
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            result=searchEngine2.findBestResult("sun");
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        }
     }
-}

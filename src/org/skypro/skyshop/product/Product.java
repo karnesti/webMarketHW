@@ -7,14 +7,13 @@ public abstract class Product implements Searchable {
     protected final String name;
 
 
-    public Product(String name) { //, int price
+    public Product(String name) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название продукта не может быть пустым!");
+        }
 
         this.name = name;
-
-    }
-
-    public static void check ()
-    {
 
     }
 
