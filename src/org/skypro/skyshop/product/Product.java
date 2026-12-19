@@ -13,6 +13,11 @@ public abstract class Product implements Searchable {
 
     }
 
+    public static void check ()
+    {
+
+    }
+
     public String getName() {
         return this.name;
     }
